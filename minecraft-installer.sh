@@ -23,6 +23,12 @@ then
     exit 1
 fi
 
+if grep -qi arch /etc/os-release
+then
+    echo "ERROR: Arch Linux is not supported by this script."
+    exit 1
+fi
+
 for cmd in curl tar find; do
     if ! command -v "$cmd" >/dev/null 2>&1
 then
